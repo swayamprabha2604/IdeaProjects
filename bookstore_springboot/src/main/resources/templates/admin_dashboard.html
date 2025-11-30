@@ -1,0 +1,37 @@
+<!-- admin-dashboard.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<h2>Welcome Admin</h2>
+<a href="/books/add" class="btn">Add New Book</a>
+<div class="book-grid">
+    <div class="book-card" th:each="book : ${books}">
+        <img th:src="${book.imageUrl}" alt="Book Image">
+        <h3 th:text="${book.title}"></h3>
+        <p th:text="'Author: ' + ${book.author}"></p>
+        <p th:text="'Price: ₹' + ${book.price}"></p>
+        <a th:href="@{'/books/view/' + ${book.id}}" class="btn">View</a>
+        <a th:href="@{'/books/edit/' + ${book.id}}" class="btn">Edit</a>
+        <a th:href="@{'/books/delete/' + ${book.id}}" class="btn" onclick="return confirm('Delete this book?');">Delete</a>
+    </div>
+</div>
+<h3>Borrow Requests</h3>
+<div th:each="request : ${borrowRequests}">
+    <p th:text="request.user.username + ' requested ' + request.book.title"></p>
+    <a th:href="@{'/admin/approve/borrow/' + ${request.id}}" class="btn">Approve</a>
+    <a th:href="@{'/admin/reject/borrow/' + ${request.id}}" class="btn">Reject</a>
+</div>
+
+<h3>Return Requests</h3>
+<div th:each="request : ${returnRequests}">
+    <p th:text="request.user.username + ' returned ' + request.book.title"></p>
+    <a th:href="@{'/admin/approve/return/' + ${request.id}}" class="btn">Approve</a>
+    <a th:href="@{'/admin/reject/return/' + ${request.id}}" class="btn">Reject</a>
+</div>
+</body>
+</html>

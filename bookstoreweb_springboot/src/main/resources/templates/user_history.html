@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Transaction History</title>
+</head>
+<body>
+<h2>Borrowing History</h2>
+
+<table border="1">
+    <tr>
+        <th>Book</th><th>Status</th><th>Borrow Date</th><th>Return Date</th><th>Action</th>
+    </tr>
+    <tr th:each="tx : ${transactions}">
+        <td th:text="${tx.book.title}"></td>
+        <td th:text="${tx.status}"></td>
+        <td th:text="${tx.borrowDate}"></td>
+        <td th:text="${tx.returnDate}"></td>
+        <td th:if="${tx.status.name() == 'APPROVED'}">
+            <form th:action="@{'/user/return/' + ${tx.id}}" method="post">
+                <button type="submit">Return</button>
+            </form>
+        </td>
+        <td th:if="${tx.status.name() != 'APPROVED'}">N/A</td>
+    </tr>
+</table>
+
+<a href="/user/dashboard">Back</a>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cart</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 p-8">
+<h1 class="text-2xl font-bold mb-6">Your Cart</h1>
+<div th:if="${cart.size() == 0}" class="text-gray-600">Your cart is empty.</div>
+<table th:if="${cart.size() > 0}" class="w-full bg-white rounded shadow overflow-hidden">
+    <thead class="bg-gray-200">
+    <tr>
+        <th class="text-left p-2">Title</th>
+        <th class="text-left p-2">Quantity</th>
+        <th class="text-left p-2">Price</th>
+        <th class="text-left p-2">Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${cart}" class="border-b">
+        <td class="p-2" th:text="${item.book.title}"></td>
+        <td class="p-2">
+            <form th:action="@{/user/update-cart}" method="post" class="flex items-center space-x-2">
+                <input type="hidden" name="bookId" th:value="${item.book.id}" />
+                <button type="submit" name="action" value="decrease" class="bg-gray-300 px-2 rounded">-</button>
+                <span th:text="${item.quantity}"></span>
+                <button type="submit" name="action" value="increase" class="bg-gray-300 px-2 rounded">+</button>
+            </form>
+        </td>
+        <td class="p-2" th:text="'₹' + ${item.totalPrice}"></td>
+        <td class="p-2">
+            <!-- Optional: remove from cart -->
+        </td>
+        <td>
+            <form method="post" th:action="@{'/user/remove-from-cart/' + ${item.book.id}}">
+                <button class="bg-red-500 text-white px-2 py-1 rounded" type="submit">Remove</button>
+            </form>
+        </td>
+
+    </tr>
+    </tbody>
+</table>
+<div class="mt-4">
+    <p class="text-xl font-semibold">Total: ₹<span th:text="${total}"></span></p>
+</div>
+<form action="/user/confirm-order" method="post" class="mt-4">
+    <button class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Confirm Order</button>
+</form>
+</body>
+</html>
